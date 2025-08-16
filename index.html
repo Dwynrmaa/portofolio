@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portofolio — Duwi Nurmayanti</title>
+<meta name="description" content="Portofolio profesional Duwi Nurmayanti — Web & Mobile Developer, UI/UX, Android (Kotlin, Firebase)."/>
+<meta name="theme-color" content="#ff3ea5"/>
+
+<style>
+:root{
+  --bg:#1a1418;         /* gelap lembut dengan nuansa pink */ 
+  --panel:#221a20;      /* panel gelap */
+  --panel-2:#2a1f28;    /* panel pink keunguan */
+  --text:#ffffff;       /* putih bersih */
+  --muted:#e5c7d8;      /* pink muda pastel untuk teks redup */
+  --pink:#ff4fa3;       /* pink utama */
+  --pink-2:#ff9fcb;     /* pink pastel lembut */
+  --pink-3:#ff77b9;     /* pink cerah sedang */
+  --accent:#ffd6e8;     /* putih pink */
+  --ok:#06d6a0;         /* hijau OK tetap */
+}
+
+*{box-sizing:border-box}
+html,body{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol";
+  background:
+    radial-gradient(1200px 1200px at 10% -10%, rgba(255,62,165,.14), transparent 40%),
+    radial-gradient(1000px 900px at 110% 10%, rgba(122,60,255,.10), transparent 35%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+
+/* Utility */
+.container{max-width:1200px; margin:0 auto; padding:0 20px}
+
+/* Animasi gradient bergerak */
+@keyframes gradientMove {
+  0% {background-position: 0% 50%}
+  50% {background-position: 100% 50%}
+  100% {background-position: 0% 50%}
+}
+@keyframes float {
+  0%,100% {transform: translateY(0)}
+  50% {transform: translateY(-8px)}
+}
+@keyframes glowPulse {
+  0%,100% {box-shadow: 0 0 0 rgba(255,62,165,0.0)}
+  50% {box-shadow: 0 0 30px rgba(255,62,165,.25)}
+}
+
+/* Header / Nav */
+.header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(11,11,15,.85), rgba(11,11,15,.55));
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.nav{
+  height:64px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand{display:flex; align-items:center; gap:12px; font-weight:800; letter-spacing:.3px;}
+.brand .badge{
+  width:36px; height:36px; border-radius:10px;
+  background: conic-gradient(from 180deg, var(--pink), var(--accent), var(--pink-2), var(--pink));
+  animation: gradientMove 6s ease infinite;
+  background-size: 200% 200%;
+  box-shadow: var(--shadow);
+}
+.menu{display:flex; gap:22px; align-items:center}
+.menu a{
+  color:var(--text); text-decoration:none; opacity:.9; position:relative; font-weight:600;
+}
+.menu a::after{
+  content:""; position:absolute; left:0; bottom:-6px; width:0%; height:2px; background:var(--pink);
+  transition:width .25s ease;
+}
+.menu a:hover{opacity:1; color:var(--pink)}
+.menu a:hover::after{width:100%}
+
+/* Hero */
+.hero{
+  padding:64px 0 32px;
+  display:grid; grid-template-columns: 1.2fr .8fr; gap:28px; align-items:center;
+}
+@media (max-width: 900px){
+  .hero{grid-template-columns:1fr}
+}
+.title{
+  font-size: clamp(32px, 3vw + 16px, 54px);
+  line-height:1.1; font-weight:900;
+  letter-spacing:.2px;
+}
+.title .accent{
+  background: linear-gradient(270deg, var(--pink-2), var(--pink), var(--accent));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  background-size: 200% 200%;
+  animation: gradientMove 8s ease infinite;
+}
+
+@keyframes typing {from {width: 0} to {width: 100%}}
+@keyframes blink {50% {border-color: transparent}}
+
+.subtitle{color:var(--muted); margin-top:10px; font-size:1.05rem}
+.actions{margin-top:22px; display:flex; gap:14px; flex-wrap:wrap}
+.btn{
+  border:none; cursor:pointer; font-weight:800; letter-spacing:.2px;
+  padding:12px 18px; border-radius:12px; transition:.25s transform, .25s box-shadow, .25s opacity, .25s background;
+  display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--text);
+}
+.btn-primary{
+  background:linear-gradient(90deg, var(--pink), var(--pink-2));
+  background-size: 200% 200%;
+  animation: gradientMove 5s ease infinite;
+  box-shadow: 0 10px 24px rgba(255,62,165,.2)
+}
+.btn-primary:hover{transform: translateY(-3px); box-shadow: 0 16px 36px rgba(255,62,165,.32)}
+.btn-ghost{background:rgba(255,255,255,.06)}
+.btn-ghost:hover{background:rgba(255,255,255,.10)}
+
+.hero-card{
+  background: linear-gradient(180deg, rgba(255,62,165,.08), transparent 45%), var(--panel);
+  border:1px solid rgba(255,255,255,.06); border-radius:18px; padding:22px;
+  box-shadow: var(--shadow);
+  animation: float 3.8s ease-in-out infinite;
+}
+.avatar{
+  width:100%; aspect-ratio: 1.2/1; border-radius:14px; object-fit:cover;
+  background:#0f0f15 url('Profil.jpeg') center/cover no-repeat;
+  border:1px solid rgba(255,255,255,.06);
+}
+.meta{margin-top:14px; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px}
+.meta .pill{
+  padding:8px 10px; border-radius:999px; background:#1a1a23; border:1px solid rgba(255,255,255,.06);
+  font-size:.85rem; color:#ffb6e9; text-align:center
+}
+
+/* Sections */
+.section{padding:42px 0}
+.section h2{
+  font-size: clamp(22px, 1.8vw + 12px, 32px);
+  margin:0 0 16px; letter-spacing:.3px;
+  background: linear-gradient(90deg, var(--pink), var(--pink-2)); -webkit-background-clip:text; color:transparent;
+}
+.section .lead{color:var(--muted); margin-bottom:22px}
+
+/* Projects */
+.grid{
+  display:grid; gap:18px;
+  grid-template-columns: repeat(12, 1fr);
+}
+.card{
+  grid-column: span 4;
+  background: linear-gradient(180deg, rgba(255,135,212,.08), rgba(255,62,165,.04)), var(--panel-2);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px; overflow:hidden; position:relative;
+  transform: translateY(40px); opacity:0; transition: .8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.card.show{transform: translateY(0); opacity:1}
+@media (max-width: 900px){
+  .card{grid-column: span 6}
+}
+@media (max-width: 640px){
+  .card{grid-column: span 12}
+}
+.card .thumb{
+  height:180px; background:#111 center/cover no-repeat;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  transition:transform .45s ease;
+}
+.card:hover .thumb{transform: scale(1.08)}
+.card .body{padding:16px}
+.badges{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 6px}
+.badge{
+  font-size:.75rem; padding:6px 10px; border-radius:999px;
+  background: rgba(255,62,165,.12); color:#ffd1ef; border:1px solid rgba(255,62,165,.25);
+}
+.card h3{margin:6px 0 6px; font-size:1.15rem}
+.card p{color:var(--muted); margin:0 0 12px}
+.card .row{display:flex; justify-content:space-between; align-items:center; gap:10px}
+.link{
+  color:#ff9add; text-decoration:none; font-weight:800;
+}
+.link:hover{text-decoration:underline}
+.more{cursor:pointer; padding:8px 12px; border-radius:10px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); font-weight:700}
+.more:hover{background:rgba(255,255,255,.12)}
+
+/* About / Experience / Education */
+.kv{display:grid; grid-template-columns: 1fr 1fr; gap:18px}
+@media (max-width: 900px){.kv{grid-template-columns:1fr}}
+.tile{
+  background: var(--panel);
+  border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:18px;
+  box-shadow: var(--shadow);
+  transform: translateY(40px); opacity:0; transition: .8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tile.show{transform: translateY(0); opacity:1}
+.tile h3{margin:0 0 10px}
+.tile ul{margin:10px 0 0 18px}
+.tile li{margin:6px 0; color:var(--muted)}
+.item{display:flex; align-items:flex-start; gap:12px; margin:10px 0}
+.item .dot{width:10px; height:10px; border-radius:999px; background: linear-gradient(90deg, var(--pink), var(--pink-2)); margin-top:8px}
+
+/* Skills */
+.skills{display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:14px}
+.skill{
+  background: linear-gradient(180deg, rgba(255,62,165,.08), transparent), var(--panel);
+  border:1px solid rgba(255,255,255,.06);
+  padding:14px; border-radius:12px;
+  transform: translateY(40px); opacity:0; transition: .8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skill.show{transform: translateY(0); opacity:1}
+.progress{height:10px; background:#1b1b25; border-radius:999px; overflow:hidden; margin-top:10px; border:1px solid rgba(255,255,255,.06)}
+.bar{height:100%; background: linear-gradient(90deg, var(--pink), var(--pink-2)); width:0}
+
+/* Contact */
+.contact{
+  display:grid; grid-template-columns:1.1fr .9fr; gap:18px;
+}
+@media (max-width: 900px){.contact{grid-template-columns:1fr}}
+.form{
+  background: var(--panel); border:1px solid rgba(255,255,255,.06); border-radius:16px;
+  padding:18px; box-shadow: var(--shadow);
+  transform: translateY(40px); opacity:0; transition: .8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.form.show{transform: translateY(0); opacity:1}
+.input{
+  width:100%; padding:12px 14px; margin:8px 0; border-radius:12px;
+  background:#101018; color:var(--text);
+  border:1px solid rgba(255,255,255,.08);
+}
+.input:focus{outline:none; border-color: var(--pink)}
+.form .btn{width:100%; justify-content:center}
+
+/* Footer */
+.footer{
+  padding:24px 0; text-align:center; color:var(--muted);
+  border-top:1px solid rgba(255,255,255,.06); margin-top:40px; background:rgba(20,20,28,.7)
+}
+
+/* Floating CTA */
+.fab{
+  position: fixed; right: 18px; bottom: 18px; z-index: 60;
+  background: linear-gradient(90deg, var(--pink), var(--pink-2));
+  color: #fff; border: none; padding: 12px 16px; border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(255,62,165,.3);
+  font-weight: 800; cursor: pointer;
+  animation: glowPulse 3.6s ease-in-out infinite;
+}
+.fab:hover{transform: translateY(-2px)}
+
+/* Animations */
+.reveal{opacity:0; transform: translateY(14px); transition:.6s ease}
+.reveal.show{opacity:1; transform: translateY(0)}
+
+.certificate-title {
+  text-align: center;       /* Rata tengah */
+  margin: 60px 0;           /* Jarak atas dan bawah */
+  font-size: 2rem;          /* Bisa disesuaikan */
+  font-weight: bold;  
+  color: #fff;      /* Agar terlihat menonjol */
+}
+
+</style>
+</head>
+<body>
+
+<!-- Header / Nav -->
+<header class="header">
+  <div class="container nav">
+    <div class="brand">
+      <div class="badge"></div>
+      <div>Duwi Nurmayanti</div>
+    </div>
+    <nav class="menu">
+      <a href="#home">Home</a>
+      <a href="#projects">Portofolio</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section id="home" class="hero container">
+  <div>
+ <h1 class="title">
+  Hi, saya <span class="accent typing">Duwi</span> —<br>
+  UI/UX & Graphic <br> <span class="accent"> Designer | </span> Android & <br> Web Developer
+  
+</h1>
+
+    <p class="subtitle"> Seorang Mahasiswa Teknik Informatika yang memiliki ketertarikan dalam menciptakan solusi digital melalui pengembangan aplikasi Android & Web yang inovatif, fungsional, dan user-friendly, serta desain UI/UX dan konten visual yang kreatif dan berdampak.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#projects">Lihat Proyek</a>
+      <a class="btn btn-ghost" href="#contact">Hubungi Saya</a>
+    </div>
+  
+  </div>
+  <div class="hero-card">
+    <div class="avatar" title="Foto/cover"></div>
+  </div>
+</section>
+
+<!-- Projects -->
+<section id="projects" class="section">
+  <div class="container">
+    <h2>Proyek</h2>
+     <h3>Android & Web Developer</h3>
+    <div class="grid">
+      <!-- 1 TOPSIS / SPK -->
+      <article class="card reveal" data-title="Glurisk" data-image="Glurisk.jpg" data-tech="Kotlin, Random Forest" data-feat="Prediksi risiko diabetes , Riwayat prediksi, dan Info obat herbal" data-desc="Glurisk adalah aplikasi prediksi risiko diabetes yang membantu pengguna memahami potensi risiko mereka berdasarkan gaya hidup, pola makan, tingkat aktivitas fisik, dan riwayat kesehatan keluarga. Aplikasi ini menganalisis data menggunakan model Random Forest untuk memberikan estimasi risiko secara cepat dan akurat, sekaligus menyajikan rekomendasi preventif yang mudah dipahami.">
+        <div class="thumb" style="background-image:url('Glurisk.jpg');"></div>
+        <div class="body">
+          <div class="badges">
+            <span class="badge">App</span><span class="badge">Android</span> <span class="badge">Health</span>
+          </div>
+          <h3>Glurisk</h3>
+          <p>Solusi digital untuk memperkirakan risiko diabetes, menggabungkan data pola hidup, aktivitas, dan riwayat kesehatan.</p>
+          <div class="row">
+            <a class="link" href="#!" onclick="openProject(this.closest('.card'))">Detail</a>
+          
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 Energi -->
+      <article class="card reveal" data-title="Smart Energy" data-image="monitoring.png" data-tech="IoT, Firebase, Android, TFLite" data-feat="Monitoring realtime, Histori monitoring dan Forecasting konsumsi energi listrik" data-desc="Smart Energy adalah aplikasi pemantauan dan prediksi konsumsi energi listrik berbasis Android yang menampilkan data secara real-time. Aplikasi ini mengambil data tegangan, arus, daya, total energi, dan faktor daya, kemudian menampilkannya dalam grafik dan tabel untuk memudahkan analisis. Selain pemantauan, aplikasi ini juga memprediksi total energi harian menggunakan model TFLite, membantu pengguna mengelola penggunaan listrik secara efisien. Integrasi dengan Firebase memungkinkan data tersimpan dan diakses secara real-time, sementara tampilan yang user-friendly dan interaktif mendukung pengalaman pengguna yang optimal.">
+        <div class="thumb" style="background-image:url('monitoring.png');"></div>
+        <div class="body">
+          <div class="badges">
+            <span class="badge">IoT</span><span class="badge">Android</span>
+          </div>
+          <h3>Smart Energy</h3>
+          <p>Aplikasi pemantauan dan prediksi konsumsi energi listrik secara real-time untuk efisiensi dan pengelolaan yang lebih cerdas.</p>
+          <div class="row">
+            <a class="link" href="#!" onclick="openProject(this.closest('.card'))">Detail</a>
+            
+          </div>
+        </div>
+      </article>
+
+      <article class="card reveal" data-title="Insomers" data-image="Insomers.png" data-tech="Android, Kotlin, Nural Network, TFLite" data-feat="Deteksi Insomnia, Riwayat deteksi, Saran hasil deteksi, Musik penenang" data-desc="Aplikasi deteksi insomnia ini dirancang untuk membantu pengguna memahami pola tidur mereka dan mengidentifikasi risiko gangguan tidur. Aplikasi mengumpulkan data kebiasaan tidur, durasi, dan kualitas tidur, lalu menganalisisnya menggunakan model berbasis machine learning untuk memberikan prediksi risiko insomnia. Selain itu, aplikasi menyajikan rekomendasi suara yang dapat meningkatkan kualitas tidur, menampilkan riwayat prediksi, serta dirancang dengan antarmuka yang user-friendly agar mudah digunakan oleh berbagai kalangan.">
+        <div class="thumb" style="background-image:url('Insomers.png');"></div>
+        <div class="body">
+          <div class="badges">
+            <span class="badge">Android</span><span class="badge">Health</span>
+          </div>
+          <h3>Insomers</h3>
+          <p>Mendeteksi insomnia berdasarkan kebiasaan dan kualitas tidur, dengan rekomendasi peningkatan kualitas tidur.</p>
+          <div class="row">
+            <a class="link" href="#!" onclick="openProject(this.closest('.card'))">Detail</a>
+           
+          </div>
+        </div>
+      </article>
+
+       <article class="card reveal" data-title="Trash Detect" data-image="Trash\ Detect.png" data-tech="Android, YOLOv8, TFLite" data-feat="Deteksi realtime, Klasifikasi, dan Kamera terintegrasi" data-desc="Trash Detect adalah aplikasi Android yang secara otomatis mengklasifikasikan sampah menjadi organik dan anorganik menggunakan model YOLOv8 TFLite. Aplikasi ini menampilkan hasil klasifikasi secara real-time melalui kamera perangkat. Desain antarmuka yang sederhana dan interaktif memudahkan pengguna memantau dan mengelola sampah sehari-hari secara efektif.">
+        <div class="thumb" style="background-image:url('Trash\ Detect.png');"></div>
+        <div class="body">
+          <div class="badges">
+            <span class="badge">YOLOv8</span><span class="badge">Android</span>
+          </div>
+          <h3>Trash Detect</h3>
+          <p>Aplikasi Android untuk mendeteksi dan mengklasifikasikan sampah organik dan anorganik secara real-time.</p>
+          <div class="row">
+            <a class="link" href="#!" onclick="openProject(this.closest('.card'))">Detail</a>
+          
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 Wisata -->
+      <article class="card reveal" data-title="Aplikasi Informasi Wisata Wakatobi" data-image="wakatobi.png" data-tech="Android, Maps" data-feat="Destinasi Wisata, Peta, Penginapan, dan Kontak" data-desc="Aplikasi Wisata Wakatobi menyediakan informasi lengkap tentang destinasi wisata di Wakatobi, akomodasi, dan kegiatan yang bisa dilakukan. Dengan peta interaktif, galeri foto, dan rekomendasi itinerari, pengguna dapat merencanakan perjalanan dengan mudah dan efisien. Antarmuka yang user-friendly memastikan pengalaman menjelajah aplikasi yang menyenangkan dan informatif.">
+        <div class="thumb" style="background-image:url('wakatobi.png');"></div>
+        <div class="body">
+          <div class="badges">
+            <span class="badge">Android</span><span class="badge">Maps</span>
+          </div>
+          <h3>Aplikasi Informasi Wisata Wakatobi</h3>
+          <p>Menyediakan informasi destinasi, akomodasi, dan kegiatan wisata secara lengkap dan mudah diakses.</p>
+          <div class="row">
+            <a class="link" href="#!" onclick="openProject(this.closest('.card'))">Detail</a>
+          
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 Diabetes -->
+      <article class="card reveal" data-title="Web E-Learning" data-image="Web\ E-learning.jpg" data-tech="Web, HTML, CSS" data-feat="Input profil, Pembelajaran, Video, Quiz, dan Score" data-desc="Web e-learning ini dirancang untuk membantu anak-anak belajar Bahasa Indonesia secara interaktif. Platform menyediakan materi pembelajaran yang menarik, kuis, latihan, dan aktivitas edukatif yang sesuai usia. Dengan antarmuka yang ramah anak dan navigasi sederhana, pengguna dapat belajar dengan cara yang menyenangkan dan efektif, sekaligus memantau perkembangan belajar mereka.">
+        <div class="thumb" style="background-image:url('Web\ E-learning.jpg');"></div>
+        <div class="body">
+          <div class="badges">
+            <span class="badge">Web</span><span class="badge">HTML</span><span class="badge">CSS</span>
+          </div>
+          <h3>Web E-Learning</h3>
+          <p>Web interaktif untuk anak-anak belajar Bahasa Indonesia dengan materi, kuis, dan latihan edukatif.</p>
+          <div class="row">
+            <a class="link" href="#!" onclick="openProject(this.closest('.card'))">Detail</a>
+            <button class="more" onclick="openProject(this.closest('.card'))">Lihat</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+     <h3>UI/UX & Graphic Designer</h3>
+
+      <div class="grid">
+      <!-- 1 TOPSIS / SPK -->
+      <article class="card reveal" 
+           data-title="Poster Lomba" 
+           data-image="poster-lomba.jpg" 
+           data-tech="Adobe Illustrator, Photoshop" 
+           data-feat="Desain poster kreatif, Visual menarik, Branding lomba" 
+           data-desc="Poster Lomba ini dirancang untuk menyampaikan informasi acara secara visual dan menarik. Fokus pada tipografi, warna, dan elemen grafis untuk menarik perhatian peserta, sekaligus memperkuat identitas lomba.">
+
+    <div class="thumb" style="background-image:url('poster.png');"></div>
+    <div class="body">
+      <div class="badges">
+        <span class="badge">Design</span>
+        <span class="badge">Poster</span>
+        <span class="badge">UI/UX</span>
+      </div>
+      <h3>Poster Lomba</h3>
+      <p>Desain poster kreatif dalam rangka Muswil II PERMIKOMNAS Wilayah XIV SULTRA</p>
+    </div>
+  </article>
+
+    <article class="card reveal" 
+           data-title="Poster Lomba" 
+           data-image="poster-lomba.jpg" 
+           data-tech="Adobe Illustrator, Photoshop" 
+           data-feat="Desain poster kreatif, Visual menarik, Branding lomba" 
+           data-desc="Poster Lomba ini dirancang untuk menyampaikan informasi acara secara visual dan menarik. Fokus pada tipografi, warna, dan elemen grafis untuk menarik perhatian peserta, sekaligus memperkuat identitas lomba.">
+
+    <div class="thumb" style="background-image:url('1.jpg');"></div>
+    <div class="body">
+      <div class="badges">
+        <span class="badge">Design</span>
+        <span class="badge">LinkedIn</span>
+        <span class="badge">Graphic</span>
+      </div>
+       <h3>LinkedIn Post Design</h3>
+      <p>Desain postingan profesional untuk LinkedIn yang menonjolkan visual menarik dan branding personal/proyek.</p>
+    </div>
+  </article>
+
+  <article class="card reveal" 
+           data-title="Poster Lomba" 
+           data-image="poster-lomba.jpg" 
+           data-tech="Adobe Illustrator, Photoshop" 
+           data-feat="Desain poster kreatif, Visual menarik, Branding lomba" 
+           data-desc="Poster Lomba ini dirancang untuk menyampaikan informasi acara secara visual dan menarik. Fokus pada tipografi, warna, dan elemen grafis untuk menarik perhatian peserta, sekaligus memperkuat identitas lomba.">
+
+    <div class="thumb" style="background-image:url('2.jpg');"></div>
+    <div class="body">
+       <div class="badges">
+        <span class="badge">Design</span>
+        <span class="badge">Instagram</span>
+        <span class="badge">Graphic</span>
+      </div>
+      <h3>Instagram Post Himpunan</h3>
+      <p>Desain postingan kreatif untuk Instagram himpunan, fokus pada visual menarik dan konsistensi branding.</p>
+    </div>
+  </article>
+
+
+      </div>
+      
+   <h3>Sertifikat</h3>
+
+    <div class="grid">
+      <!-- 1 TOPSIS / SPK -->
+      <article class="card reveal" data-title="Mobile Developer" data-image="bangkit.jpeg" data-tech="Kotlin, Random Forest" data-feat="Prediksi risiko diabetes , Riwayat prediksi, dan Info obat herbal" data-desc="Bangkit Academy led by Google, Tokopedia, Gojek, & Traveloka">
+        <div class="thumb" style="background-image:url('bangkit.jpeg');"></div>
+        <div class="body">
+          <div class="badges">
+            <span class="badge">Agustus 2024 - Desember 2024</span>
+          </div>
+          <h3>Mobile Developer</h3>
+          <p>Bangkit Academy led by Google, Tokopedia, Gojek, & Traveloka</p>
+          
+        
+        </div>
+      </article>
+
+       <article class="card reveal" data-title="Pengajar" data-image="" data-tech="Kotlin, Random Forest" data-feat="Prediksi risiko diabetes , Riwayat prediksi, dan Info obat herbal" data-desc="Bangkit Academy led by Google, Tokopedia, Gojek, & Traveloka">
+        <div class="thumb" style="background-image:url('teacher.jpg');"></div>
+        <div class="body">
+          <div class="badges">
+            <span class="badge">Agustus 2023 - Desember 2023</span>
+          </div>
+          <h3>Pengajar</h3>
+          <p>Kementrian, Pendidikan, Kebudayaan, Riset, dan Teknologi Republik Indonesia</p>
+          
+        
+        </div>
+      </article>
+
+
+     
+  </div>
+</section>
+
+
+<!-- Skills -->
+<section id="skills" class="section">
+  <div class="container">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill reveal">
+        <strong>Android (Kotlin, Firebase)</strong>
+      </div>
+      <div class="skill reveal">
+        <strong>Desain Grafis (Poster, Konten Visual)</strong>
+      </div>
+      <div class="skill reveal">
+        <strong>Web (HTML, CSS, JS, MySQL)</strong>
+        
+      </div>
+      <div class="skill reveal">
+        <strong>Microsoft Office</strong>
+        
+      </div>
+      <div class="skill reveal">
+        <strong>Komunikasi & Kepemimpinan</strong>
+       
+      </div>
+      <div class="skill reveal">
+        <strong>Problem Solving & Manajemen Waktu</strong>
+        
+      </div>
+      
+      <div class="skill reveal"><strong>YOLO</strong></div>
+
+      <div class="skill reveal"><strong>Arduino IDE</strong></div>
+   
+      <div class="skill reveal"><strong>Machine Learning</strong></div>
+   
+     
+  
+  
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section">
+  <div class="container">
+    <h2>Hubungi Saya</h2>
+    <div class="contact">
+      <form class="form" onsubmit="event.preventDefault(); toast('Terima kasih! Pesanmu akan saya balas secepatnya.'); this.reset();">
+        <input class="input" type="text" placeholder="Nama" required/>
+        <input class="input" type="email" placeholder="Email" required/>
+        <textarea class="input" rows="5" placeholder="Pesan" required></textarea>
+        <button class="btn btn-primary" type="submit">Kirim Pesan</button>
+      </form>
+      <div class="tile reveal">
+        <h3>Kontak</h3>
+        <p>Email: <a class="link" href="mailto:nurmayantiduwi3@gmail.com">nurmayantiduwi3@gmail.com</a><br/>
+           
+           LinkedIn: <a class="link" href="https://www.linkedin.com/in/duwi-nurmayanti-2a0ba6292" target="_blank">Let's Connect duwi-nurmayanti</a><br/>
+           Lokasi: Kendari, Sulawesi Tenggara (93232)
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+  © 2025 Duwi Nurmayanti. All rights reserved.
+</div>
+
+</footer>
+
+<!-- Modal Template -->
+<dialog id="projectModal" style="max-width:720px; width:92%; border:none; border-radius:16px; padding:0; background:var(--panel); color:var(--text); box-shadow: var(--shadow);">
+  <div style="display:flex; flex-direction:column">
+    <div id="modalCover" style="height:220px; background:#111 center/cover no-repeat"></div>
+    <div style="padding:18px">
+      <h3 id="modalTitle" style="margin:4px 0 8px; background: linear-gradient(90deg, var(--pink), var(--pink-2)); -webkit-background-clip:text; color:transparent;"></h3>
+      <p id="modalDesc" style="color:var(--muted)"></p>
+      <p style="margin:10px 0 6px"><strong>Teknologi:</strong> <span id="modalTech"></span></p>
+      <p><strong>Fitur:</strong> <span id="modalFeat"></span></p>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px">
+        <button class="btn btn-ghost" onclick="closeProject()">Tutup</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Toast -->
+<div id="toast" style="position:fixed; left:50%; transform:translateX(-50%); bottom:-80px; background:rgba(0,0,0,.7); color:#fff; padding:10px 16px; border-radius:999px; z-index:70; transition: bottom .4s ease; border:1px solid rgba(255,255,255,.1)">Terkirim!</div>
+
+<!-- Floating CTA -->
+<button class="fab" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Kembali ke atas">↑ Ke atas</button>
+
+<script>
+// ===== Helper Toast =====
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg || 'Terkirim!';
+  t.style.bottom = '18px';
+  setTimeout(()=>{ t.style.bottom = '-80px'; }, 2000);
+}
+
+// ===== Reveal on scroll (cards, tiles, skills, forms) =====
+const IO = new IntersectionObserver((entries, obs)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('show');
+      obs.unobserve(e.target);
+      // Animate bars when skills show
+      if(e.target.classList.contains('skill')){
+        e.target.querySelectorAll('.bar').forEach(b=>{
+          const w = b.style.width || '0%';
+          b.style.width = '0%';
+          setTimeout(()=>{ b.style.transition='width 1.2s cubic-bezier(.2,.8,.2,1)'; b.style.width = w; }, 150);
+        });
+      }
+    }
+  });
+},{threshold:.15});
+
+document.querySelectorAll('.card, .tile, .skill, .form').forEach(el=>IO.observe(el));
+
+// ===== Projects modal =====
+function openProject(card){
+  const m = document.getElementById('projectModal');
+  document.getElementById('modalTitle').textContent = card.dataset.title ?? '';
+  document.getElementById('modalDesc').textContent = card.dataset.desc ?? '';
+  document.getElementById('modalTech').textContent = card.dataset.tech ?? '';
+  document.getElementById('modalFeat').textContent = (card.dataset.feat || '').split(';').map(s=>s.trim()).filter(Boolean).join(' • ');
+  document.getElementById('modalCover').style.backgroundImage = `url('${card.dataset.image}')`;
+  if(typeof m.showModal === 'function'){ m.showModal(); } else { m.style.display='block'; }
+}
+function closeProject(){
+  const m = document.getElementById('projectModal');
+  if(typeof m.close === 'function'){ m.close(); } else { m.style.display='none'; }
+}
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeProject(); });
+
+// ===== Smooth anchor highlight =====
+const links = document.querySelectorAll('.menu a');
+const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+window.addEventListener('scroll', () => {
+  const y = window.scrollY + 100;
+  sections.forEach((sec,i)=>{
+    if(!sec) return;
+    const top = sec.offsetTop, bottom = top + sec.offsetHeight;
+    if(y >= top && y < bottom){
+      links.forEach(l => l.style.opacity = '.8');
+      links[i].style.opacity = '1';
+    }
+  });
+});
+
+// ===== Progressive enhancement for users with reduced motion =====
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('*').forEach(el=> el.style.animation = 'none');
+}
+</script>
+</body>
+</html>
